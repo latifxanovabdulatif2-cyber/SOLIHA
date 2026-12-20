@@ -1,0 +1,583 @@
+/* =========================================================
+   3D Uy Tozalash O'yini — chiroyli UI
+   ========================================================= */
+
+:root {
+  --ink: #3f2c3a;
+  --muted: #806d7a;
+  --card: rgba(255, 255, 255, 0.9);
+  --line: rgba(214, 150, 185, 0.4);
+  --pink: #e77dae;
+  --pink-dark: #c85b92;
+  --shadow: 0 12px 32px rgba(45, 22, 35, 0.2);
+  --radius: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: #a9c6d6;
+  line-height: 1.35;
+  touch-action: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Three.js ---------- */
+#gameArea,
+#gameArea canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Loader / xato ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(38, 25, 34, 0.45);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  text-align: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-card {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 34px 40px;
+  box-shadow: var(--shadow);
+  border: 2px solid #f2d8e7;
+  max-width: 460px;
+}
+
+.overlay-card h1 {
+  margin: 16px 0 6px;
+  font-size: 28px;
+}
+
+.overlay-card p {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+#errorBox {
+  background: rgba(90, 30, 50, 0.55);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.spinner {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto;
+  border: 5px solid #f6dceb;
+  border-top-color: var(--pink);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Yuqori panel ---------- */
+.topbar {
+  position: fixed;
+  z-index: 20;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 16px 10px 10px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: linear-gradient(180deg, #fff 0%, #ffe7f3 100%);
+  border: 2px solid #f7d5e6;
+  border-radius: 14px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pink-dark);
+}
+
+.brand h1 {
+  margin: 1px 0 0;
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.1;
+}
+
+.hud {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hud-pill {
+  min-width: 104px;
+  padding: 9px 16px;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.hud-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.hud-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pink-dark);
+  line-height: 1.15;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- Vazifa chiziqi ---------- */
+.mission-bar {
+  position: fixed;
+  z-index: 20;
+  top: 104px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 640px);
+  padding: 10px 20px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  font-weight: 800;
+  color: #6f4a61;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mission-icon {
+  font-size: 20px;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(12deg); }
+}
+
+/* ---------- Boshqaruv ---------- */
+.controls-panel {
+  position: fixed;
+  z-index: 20;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.control-hint {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  padding: 8px 14px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  font-weight: 800;
+  color: #7a5b70;
+  white-space: nowrap;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 54px);
+  grid-template-rows: repeat(2, 54px);
+  gap: 6px;
+  padding: 10px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.ctrl {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff 0%, #ffeef6 100%);
+  border: 2px solid #f3d3e4;
+  color: var(--pink-dark);
+  font-size: 24px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  transition: transform 0.1s ease, background 0.1s ease;
+  user-select: none;
+  touch-action: none;
+}
+
+.ctrl:active,
+.ctrl.pressed {
+  transform: scale(0.94);
+  background: #ffdcec;
+}
+
+.ctrl.up { grid-column: 2; grid-row: 1; }
+.ctrl.left { grid-column: 1; grid-row: 2; }
+.ctrl.down { grid-column: 2; grid-row: 2; }
+.ctrl.right { grid-column: 3; grid-row: 2; }
+
+.clean-btn {
+  height: 70px;
+  padding: 0 22px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ff93c4 0%, #e66ca5 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(230, 108, 165, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.clean-btn span {
+  font-size: 26px;
+}
+
+.floor-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: center;
+}
+
+.floor-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff 0%, #f2eaff 100%);
+  border: 2px solid #ded0f2;
+  color: #7a56a6;
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.floor-btn:hover {
+  background: #f7efff;
+}
+
+.floor-btn:active {
+  transform: scale(0.94);
+  background: #ede0ff;
+}
+
+.roof-btn {
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 2px solid #e7d2f5;
+  color: #8259a8;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.12s ease, background 0.12s ease;
+  align-self: center;
+}
+
+.roof-btn:hover {
+  background: #f7ecff;
+}
+
+.roof-btn:active {
+  transform: scale(0.95);
+}
+
+.roof-btn.is-open {
+  border-color: #cfe8d9;
+  color: #4d9870;
+  background: #f2fbf6;
+}
+
+.clean-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 12px rgba(230, 108, 165, 0.3);
+}
+
+/* ---------- Belgilar ---------- */
+.legend {
+  position: fixed;
+  z-index: 20;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 700;
+  color: #775d6e;
+  pointer-events: none;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot.green { background: #4affb8; box-shadow: 0 0 6px #4affb8; }
+.dot.yellow { background: #ffd45e; box-shadow: 0 0 6px #ffd45e; }
+.dot.purple { background: #c7b1f0; }
+.dot.sand { background: #e0bd82; }
+.dot.blue { background: #a9d8f5; }
+.dot.cyan { background: #6fc9e8; box-shadow: 0 0 6px #6fc9e8; }
+.dot.brown { background: #46372a; }
+.dot.gray { background: #777b78; }
+
+/* ---------- O'tuvchi ball ---------- */
+.float-score {
+  position: fixed;
+  z-index: 30;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  text-shadow:
+    0 2px 0 #e05f9d,
+    0 0 12px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  animation: floatScore 0.95s ease forwards;
+  white-space: nowrap;
+}
+
+@keyframes floatScore {
+  0% { opacity: 0; transform: translate(-50%, -20%) scale(0.6); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -170%) scale(0.9); }
+}
+
+/* ---------- Yutish oynasi ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(60, 30, 48, 0.45);
+  backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(100%, 440px);
+  background: #fff;
+  border: 3px solid #f6dbea;
+  border-radius: 28px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(50, 15, 35, 0.3);
+  animation: modalIn 0.4s ease;
+}
+
+@keyframes modalIn {
+  from { transform: translateY(18px) scale(0.94); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-badge {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 8px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fff8dc 0%, #ffe9a8 100%);
+  border: 2px solid #ffd977;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+}
+
+.modal-card h2 {
+  margin: 0;
+  font-size: 30px;
+  color: #5a2f4a;
+}
+
+.modal-card p {
+  margin: 10px 0 0;
+  color: #7a6174;
+  font-weight: 700;
+}
+
+.modal-stars {
+  font-size: 34px;
+  letter-spacing: 6px;
+  margin: 14px 0;
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+
+.modal-stat {
+  display: inline-flex;
+  flex-direction: column;
+  background: #fff6fb;
+  border: 2px solid #f3dce9;
+  border-radius: 16px;
+  padding: 10px 28px;
+  margin-bottom: 20px;
+}
+
+.modal-stat .label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8a6f80;
+}
+
+.modal-stat .value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--pink-dark);
+}
+
+.modal-btn {
+  width: 100%;
+  font-size: 16px;
+}
+
+.modal-close {
+  font-size: 12px !important;
+  color: #a28799 !important;
+  font-weight: 600 !important;
+  margin-top: 10px !important;
+}
+
+/* ---------- Responsiv ---------- */
+@media (max-width: 720px) {
+  .topbar { top: 10px; left: 10px; right: 10px; }
+  .brand { padding: 8px 12px 8px 8px; }
+  .brand-icon { width: 40px; height: 40px; font-size: 22px; }
+  .hud { width: 100%; }
+  .hud-pill { flex: 1; min-width: 0; padding: 7px 8px; }
+  .hud-value { font-size: 18px; }
+  .mission-bar { top: 148px; font-size: 13px; padding: 8px 14px; }
+  .controls-panel { left: 10px; bottom: 10px; gap: 10px; }
+  .dpad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 46px); }
+  .ctrl { width: 46px; height: 46px; font-size: 20px; }
+  .clean-btn { height: 60px; padding: 0 14px; font-size: 12px; }
+  .clean-btn span { font-size: 22px; }
+  .control-hint { font-size: 11px; white-space: normal; max-width: 260px; }
+  .legend { display: none; }
+}
+
+@media (max-width: 420px) {
+  .brand h1 { font-size: 16px; }
+  .eyebrow { font-size: 9px; }
+  .mission-bar { top: 140px; }
+  .modal-card { padding: 22px 18px; }
+}

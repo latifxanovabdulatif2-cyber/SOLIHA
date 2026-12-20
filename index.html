@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Uy Tozalash O'yini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameArea"></div>
+
+  <div id="loading" class="overlay">
+    <div class="overlay-card">
+      <div class="spinner"></div>
+      <h1>🏠 Uy tozalash o'yini</h1>
+      <p>10 qavatli uy, texnikalar va 90 ta vazifa tayyorlanmoqda...</p>
+    </div>
+  </div>
+
+  <div id="errorBox" class="overlay hidden" role="alert"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🏠</span>
+      <div>
+        <p class="eyebrow">3D cartoon game</p>
+        <h1>Uy Tozalash O'yini</h1>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-pill">
+        <span class="hud-label">Qavat</span>
+        <span id="floor" class="hud-value">1/10</span>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">Xona</span>
+        <span id="floorName" class="hud-value">ZAL</span>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">Ball</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-pill">
+        <span class="hud-label">Tozalik</span>
+        <span id="progress" class="hud-value">0/90</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mission-bar">
+    <span class="mission-icon">✨</span>
+    <span id="missionText">10 qavat, 30 xona, 90 vazifa va ko'plab texnika sizni kutmoqda!</span>
+  </div>
+
+  <div class="controls-panel">
+    <div class="control-hint" id="helpText">WASD — yurish · E — tozalash · Bo'shliq — yuqori · Q — pastki · R — gumbaz</div>
+
+    <div class="dpad" aria-label="Harakat tugmalari">
+      <button class="ctrl up" data-key="w" type="button" aria-label="Oldinga">↑</button>
+      <button class="ctrl left" data-key="a" type="button" aria-label="Chapga">←</button>
+      <button class="ctrl down" data-key="s" type="button" aria-label="Orqaga">↓</button>
+      <button class="ctrl right" data-key="d" type="button" aria-label="O'ngga">→</button>
+    </div>
+
+    <button id="cleanBtn" class="clean-btn" type="button">
+      <span>🧹</span>
+      TOZALASH (E)
+    </button>
+
+    <div class="floor-controls">
+      <button id="downBtn" class="floor-btn" type="button" aria-label="Pastki qavat">⬇ Pastki</button>
+      <button id="upBtn" class="floor-btn" type="button" aria-label="Yuqori qavat">⬆ Yuqori</button>
+    </div>
+
+    <button id="roofBtn" class="roof-btn" type="button">🏠 Gumbaz: yopiq</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot green"></i> vazifa doirasi</span>
+    <span><i class="dot yellow"></i> yulduzcha — yaqinlash</span>
+    <span><i class="dot purple"></i> plesos</span>
+    <span><i class="dot sand"></i> supurish</span>
+    <span><i class="dot blue"></i> pol yuvish</span>
+    <span><i class="dot gray"></i> axlat / chang</span>
+    <span><i class="dot cyan"></i> texnika ekrani</span>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-badge">🏆</div>
+      <h2 id="modalTitle">Tabriklaymiz!</h2>
+      <p>90 ta vazifa bajarildi. 10 qavatli uy porlab ketdi — sen tozalik qirolichasansan! 👑</p>
+      <div class="modal-stars">⭐ ⭐ ⭐</div>
+      <div class="modal-stat">
+        <span class="label">Jami ball</span>
+        <span class="value" id="finalScore">4500</span>
+      </div>
+      <button id="againBtn" class="clean-btn modal-btn" type="button">🔄 Yana o'ynash</button>
+      <p class="modal-close">Yopish uchun tashqarisiga bosing</p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
